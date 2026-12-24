@@ -19,6 +19,7 @@ const SPOTIFY_PLAYLIST_URL = `https://open.spotify.com/playlist/${SPOTIFY_PLAYLI
 const GITHUB_USERNAME = "sunishth-bhogal";
 const GITHUB_PROFILE_URL = `https://github.com/${GITHUB_USERNAME}`;
 const WEEKS_TO_SHOW = 18;
+const PLAYLIST_NAME = "Daniel Caesar - Toronto Legend"; // shown instead of Spotify's own title
 
 // Playlists can have blank/whitespace-only titles (some Spotify users name
 // them with invisible formatting marks on purpose) — strip those marks so
@@ -122,7 +123,7 @@ function SpotifyPanel() {
   const { status, title, thumbnail } = useSpotifyPlaylist(SPOTIFY_PLAYLIST_ID);
   const [hovered, setHovered] = useState(false);
   const reduceMotion = useReducedMotion();
-  const displayTitle = title || "Spotify Playlist";
+  const displayTitle = PLAYLIST_NAME || title || "Spotify Playlist";
 
   return (
     <a
@@ -151,7 +152,7 @@ function SpotifyPanel() {
       <div className="activity-panel__body">
         <span className="activity-panel__label">Currently Playing</span>
         <span className="activity-panel__title">
-          {status === "loading" ? "Loading playlist…" : status === "error" ? "My playlist" : displayTitle}
+          {displayTitle}
         </span>
         <span className="activity-panel__link">
           Open in Spotify <span aria-hidden="true">↗</span>

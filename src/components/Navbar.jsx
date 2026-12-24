@@ -55,7 +55,6 @@ export default function Navbar() {
   const sections = useMemo(
     () => [
       { id: "home", label: "Home" },
-      { id: "about", label: "About" },
       { id: "experiences", label: "Experience" },
       { id: "projects", label: "Projects" },
       { id: "create", label: "Lab" },
@@ -77,7 +76,8 @@ export default function Navbar() {
   const [open, setOpen] = useState(false); // ✅ now used (mobile drawer)
   const [scrolled, setScrolled] = useState(false);
   const reduceMotion = useReducedMotion();
-  const [visible, setVisible] = useState(true);
+  // On the home page the navbar stays out of the way until you scroll.
+  const [visible, setVisible] = useState(() => !["/", ""].includes(window.location.pathname));
 
   const lastY = useRef(0);
   const ticking = useRef(false);
@@ -95,11 +95,6 @@ export default function Navbar() {
       const cleanId = id.startsWith("#") ? id.slice(1) : id;
       const header = document.querySelector(HEADER_SEL);
       const headerH = header ? header.getBoundingClientRect().height : 0;
-      // A few sections have their own top padding baked in, so landing right
-      // at the section's edge leaves an awkward empty gap before the actual
-      // content — nudge those a bit further down so the heading lands closer
-      // to the header instead of the section boundary.
-      const extraOffset = cleanId === "about" ? 40 : 0;
 
       const doScroll = (el) => {
         if (!el) return;
@@ -111,7 +106,7 @@ export default function Navbar() {
           scroller = scroller.parentElement;
         }
         if (!scroller) {
-          const y = el.getBoundingClientRect().top + window.pageYOffset - headerH - 6 + extraOffset;
+          const y = el.getBoundingClientRect().top + window.pageYOffset - headerH - 6;
           window.scrollTo({ top: y, behavior: "smooth" });
         } else {
           const y =
@@ -119,8 +114,7 @@ export default function Navbar() {
             scroller.getBoundingClientRect().top +
             scroller.scrollTop -
             headerH -
-            6 +
-            extraOffset;
+            6;
           scroller.scrollTo({ top: y, behavior: "smooth" });
         }
       };
@@ -209,7 +203,9 @@ export default function Navbar() {
 
   // Hide on scroll down; reveal on scroll up
   useEffect(() => {
+    const HOME_TOP = isHome ? 120 : 2;
     lastY.current = window.scrollY;
+    if (window.scrollY <= HOME_TOP) setVisible(!isHome);
     const DELTA = 4;
     const onScroll = () => {
       if (ticking.current) return;
@@ -217,16 +213,24 @@ export default function Navbar() {
       requestAnimationFrame(() => {
         const y = window.scrollY;
         const dy = y - lastY.current;
-        if (y <= 2) setVisible(true);
+        if (y <= HOME_TOP) setVisible(!isHome);
         else if (dy > DELTA) setVisible(false);
         else if (dy < -DELTA) setVisible(true);
         lastY.current = y < 0 ? 0 : y;
         ticking.current = false;
       });
     };
+    // Revealed at the top of home by the cursor: tuck it away again afterwards.
+    const onMove = (e) => {
+      if (isHome && window.scrollY <= HOME_TOP && e.clientY > 130) setVisible(false);
+    };
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    window.addEventListener("mousemove", onMove, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("mousemove", onMove);
+    };
+  }, [isHome]);
 
   // Reveal when cursor touches the very top edge
   useEffect(() => {
@@ -286,7 +290,10 @@ export default function Navbar() {
         }}
       />
 
-      <header className={`nav-header ${scrolled ? "scrolled" : ""} ${visible ? "" : "is-hidden"}`}>
+      <header
+        className={`nav-header ${scrolled || isHome ? "scrolled" : ""} ${visible ? "" : "is-hidden"}`}
+        onFocus={() => setVisible(true)}
+      >
         <div className="nav-dock">
           {/* LEFT: brand + year + live Toronto time */}
           <div className="nav-group nav-group--left">
@@ -365,7 +372,7 @@ export default function Navbar() {
       </header>
 
       {/* Spacer so content doesn't jump when header is fixed */}
-      <div className="nav-spacer" />
+      {!isHome && <div className="nav-spacer" />}
 
       {/* ✅ Mobile Drawer + Overlay (uses open/closeDrawer/onOverlayKeyDown) */}
       <AnimatePresence>

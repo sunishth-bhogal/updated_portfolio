@@ -3,6 +3,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { motion, useReducedMotion } from "framer-motion";
 import StocksPanel from "./StocksPanel";
+import HeroMoment from "./HeroMoment";
 import BrooklynBridge from "./assets/BrooklynBridge.jpg";
 import NiagaraFalls from "./assets/NiagaraFalls.jpg";
 import EmpireState from "./assets/EmpireState.jpg";
@@ -34,7 +35,7 @@ export default function CreateShowcase() {
             viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
           >
-            <Link to="/photos#top" className="tabs-card-link" aria-label="Photo Journal">
+            <Link to="/photos" className="tabs-card-link" aria-label="Photo Journal">
               <span className="tabs-tape" aria-hidden="true" />
               <span className="tabs-label">PHOTO JOURNAL</span>
 
@@ -75,6 +76,11 @@ export default function CreateShowcase() {
               </span>
             </Link>
           </motion.div>
+
+          {/* The Springer home run I was there for */}
+          <div className="tabs-moment">
+            <HeroMoment />
+          </div>
 
           {/* Thought Forest */}
           <motion.div
@@ -161,19 +167,24 @@ export default function CreateShowcase() {
 
         .tabs-grid{
           display: grid;
-          grid-template-columns: 1.35fr 1fr;
+          grid-template-columns: repeat(12, minmax(0, 1fr));
           grid-auto-rows: min-content;
           gap: clamp(18px, 2.4vw, 26px);
         }
-        .tabs-card--photo{ grid-column: 1; grid-row: 1 / span 2; }
-        .tabs-card--thoughts{ grid-column: 2; grid-row: 1; }
-        .tabs-card--growth{ grid-column: 2; grid-row: 2; margin-top: clamp(10px, 2vw, 20px); }
+        .tabs-card--photo{ grid-column: span 7; }
+        .tabs-moment{ grid-column: span 5; }
+        .tabs-card--thoughts, .tabs-card--growth{ grid-column: span 6; }
+        .tabs-moment .hero__moment{ width: 100%; height: 100%; margin: 0; justify-self: stretch; }
+        .tabs-moment .hm-card{ height: 100%; min-height: 380px; aspect-ratio: auto; border-radius: 10px; box-shadow: 0 4px 14px rgba(17,24,39,.12); }
+        .tabs-moment .hm-card .hm-frame{ border-radius: 10px; }
+        /* crop past the broadcast graphic on the left of the still */
+        .tabs-moment .hm-still{ object-position: 100% 35%; transform: scale(1.5); transform-origin: 88% 38%; }
+        .tabs-moment .hm-card:hover .hm-still{ transform: scale(1.55); }
+        .tabs-moment .hm-headline{ font-size: clamp(27px, 2.5vw, 36px); }
 
         @media (max-width: 780px){
           .tabs-grid{ grid-template-columns: 1fr; gap: clamp(28px, 6vw, 36px); }
-          .tabs-card--photo, .tabs-card--thoughts, .tabs-card--growth{
-            grid-column: 1; grid-row: auto; margin-top: 0;
-          }
+          .tabs-card--photo, .tabs-moment, .tabs-card--thoughts, .tabs-card--growth{ grid-column: 1; }
         }
 
         .tabs-card-link{

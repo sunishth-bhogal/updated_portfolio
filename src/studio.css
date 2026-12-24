@@ -185,8 +185,6 @@
 }
 
 /* ======================= HERO: THE MOMENT CARD ======================= */
-/* The hanging badge moves into the gutter between the text and the card. */
-.hero .lanyard{ left: calc(max(0px, (100% - 1440px) / 2) + min(712px, 49%)); }
 
 .hero__projects-cta{
   display: inline-flex; align-items: center; gap: 8px;
@@ -327,24 +325,64 @@
   .hm-card:hover, .hero__projects-cta:hover{ transform: none; }
 }
 
-/* =================== ABOUT + EXPERIENCE (one compact intro) =================== */
-#about.section, #experiences.section{ min-height: 0; }
-#about.section{ padding-bottom: 0; }
-/* !important: styles.css has older !important rules squeezing this gap */
-#experiences.section.section-dark{ padding-top: 40px; padding-bottom: clamp(56px, 8vw, 96px) !important; }
-
 /* ===================== ONE PAGE WIDTH: shared left/right edges ===================== */
-.hero.hero--with-stack{
-  max-width: none;
-  padding-inline: max(var(--studio-pad), calc((100% - var(--studio-max)) / 2));
-}
-#about.section, #experiences.section, #create.section{ width: 100%; max-width: none; margin-inline: 0; }
-#about .section__container, #experiences .section__container, #create .section__container, .pj2{
+#home.section, #experiences.section, #create.section{ width: 100%; max-width: none; margin-inline: 0; }
+#home .section__container, #experiences .section__container, #create .section__container, .pj2{
   box-sizing: border-box;
   width: min(var(--studio-max), 100% - 2 * var(--studio-pad));
   max-width: none;
   margin-inline: auto;
   padding-inline: 0;
+}
+
+/* ===================== INTRO + NOW ===================== */
+:root{ --intro-top: clamp(40px, 6vw, 84px); }
+#home.section, #experiences.section{ min-height: 0; }
+#home.section.section-dark{ padding: var(--intro-top) 0 0; overflow-x: clip; }
+/* !important: styles.css has older !important rules squeezing this gap */
+#experiences.section.section-dark{ padding-top: clamp(56px, 7vw, 100px); padding-bottom: clamp(56px, 8vw, 96px) !important; }
+
+.now-grid{ display: grid; grid-template-columns: minmax(0, 1fr) 372px; gap: clamp(28px, 4vw, 56px); align-items: start; }
+.now-side .activity-module{ flex-direction: column; max-width: none; margin: 0; gap: 16px; }
+.now-side .activity-panel{ flex: none; padding: 18px; border-radius: 16px; background: var(--panel); border-color: var(--line); box-shadow: 0 4px 14px rgba(17,24,39,.05); }
+.now-side .activity-panel__title{ font-size: 15px; }
+.now-side .gh-grid{ gap: 4px; padding: 6px 0; }
+.now-side .gh-week{ gap: 4px; }
+.now-side .gh-day{ width: 13px; height: 13px; border-radius: 3px; }
+.now-side .activity-panel__foot{ font-size: 12.5px; }
+@media (max-width: 1080px){
+  .now-grid{ grid-template-columns: minmax(0, 1fr); }
+  .now-side{ max-width: 420px; }
+}
+@media (max-width: 420px){
+  .now-side .gh-grid, .now-side .gh-week{ gap: 3px; }
+  .now-side .gh-day{ width: 12px; height: 12px; }
+}
+
+.first-screen{ margin-bottom: 24px; }
+/* Laptops and up: everything scales with the window height so it fits on one screen */
+@media (min-width: 1081px){
+  :root{
+    --intro-top: clamp(24px, calc((100svh - 640px) * .3), 130px);
+    --first-gap: clamp(24px, calc((100svh - 640px) * .3), 110px);
+  }
+  .first-screen{ box-sizing: border-box; min-height: 100svh; margin-bottom: 72px; }
+  .first-screen #experiences.section.section-dark{ padding-top: var(--first-gap); padding-bottom: 24px !important; }
+
+  .first-screen .intro-copy .hero__badge{ margin-bottom: clamp(10px, 2svh, 18px); padding-block: clamp(7px, 1.2svh, 10px); }
+  .first-screen .intro .intro-name{ font-size: min(5.3vw, 10svh, 78px); }
+  .first-screen .intro .intro-line{ margin-top: clamp(8px, 1.6svh, 14px); font-size: min(2vw, 3.6svh, 28px); }
+  .first-screen .intro .intro-bio{ margin-top: clamp(8px, 1.6svh, 14px); font-size: clamp(15px, 2.1svh, 16.5px); line-height: 1.55; }
+  .first-screen .intro-actions{ margin-top: clamp(14px, 2.7svh, 24px); }
+
+  .first-screen .xp4{ gap: clamp(16px, 3.6svh, 34px); }
+  .first-screen .xp4-label{ margin-bottom: clamp(5px, 1.3svh, 12px); font-size: clamp(12.5px, 1.7svh, 14px); }
+  .first-screen .xp4-row{ padding-block: clamp(4px, .95svh, 8px); font-size: clamp(15.5px, 2.2svh, 18px); }
+
+  .first-screen .activity-module{ gap: clamp(10px, 1.8svh, 16px); }
+  .first-screen .activity-panel{ padding: clamp(12px, 2svh, 18px); }
+  .first-screen .gh-grid, .first-screen .gh-week{ gap: clamp(3px, .5svh, 4px); }
+  .first-screen .gh-day{ width: clamp(10px, 1.6svh, 13px); height: clamp(10px, 1.6svh, 13px); }
 }
 
 /* keep the intro line from leaving stray words on a second line */
