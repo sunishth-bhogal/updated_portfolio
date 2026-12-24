@@ -70,16 +70,6 @@ export default function Intro({ onSeeProjects }) {
         </motion.p>
 
         <motion.div className="intro-actions" {...rise(0.28)}>
-          <a
-            className="hero__projects-cta"
-            href="#projects"
-            onClick={(e) => {
-              e.preventDefault();
-              onSeeProjects();
-            }}
-          >
-            See my projects <span aria-hidden="true">↓</span>
-          </a>
           <div className="intro-socials">
             {SOCIALS.map((s) => {
               const external = s.href.startsWith("http");
