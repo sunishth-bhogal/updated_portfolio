@@ -5,6 +5,7 @@ import { Routes, Route, Link, useLocation } from "react-router-dom";
 import BackLink from "./components/BackLink";
 import CustomCursor from "./components/CustomCursor";
 import Intro from "./components/Intro";
+import PeopleStrip from "./components/PeopleStrip";
 import CurrentActivity from "./components/CurrentActivity";
 
 import ExperienceTimeline from "./components/ExperienceTimeline";
@@ -110,6 +111,9 @@ function HomePage() {
             </div>
           </section>
         </div>
+
+        {/* Friends and teammates: glides sideways as the page scrolls */}
+        <PeopleStrip />
 
         {/* Projects — full-width; ProjectRails renders its own header + grid */}
         <section id="projects" className="section section-dark anchor-offset">

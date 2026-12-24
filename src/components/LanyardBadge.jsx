@@ -6,10 +6,11 @@
 // Rotation is driven entirely by framer-motion (idle sway via an imperative
 // `animate()` loop, drag via `onPan`) so nothing here ever fights a CSS
 // `transform` the way some other pieces of this hero learned the hard way.
+// Clicking the card (rather than dragging it) flips it over.
 
 import React from "react";
 import { motion, useMotionValue, animate, useReducedMotion } from "framer-motion";
-import Logo from "./assets/SBLOGO.png";
+import BadgeScene, { SCENES } from "./BadgeScenes";
 import { useNavInteraction } from "../context/NavInteractionContext";
 
 const IDLE_KEYFRAMES = [0, 4, -4, 3, -3, 0];
@@ -21,6 +22,14 @@ export default function LanyardBadge() {
   const reduceMotion = useReducedMotion();
   const rotate = useMotionValue(0);
   const idleControls = React.useRef(null);
+  const [flipped, setFlipped] = React.useState(false);
+  const [scene, setScene] = React.useState(-1); // next scene each time it's flipped over
+  const flip = () => {
+    if (!flipped) setScene((n) => (n + 1) % SCENES.length);
+    setFlipped(!flipped);
+  };
+  const current = Math.max(scene, 0);
+  const dragged = React.useRef(false);
   const { hoverIndex, swing } = useNavInteraction();
 
   const startIdle = React.useCallback(() => {
@@ -78,6 +87,7 @@ export default function LanyardBadge() {
   }, [swing, reduceMotion]);
 
   const handlePan = (_e, info) => {
+    if (Math.hypot(info.offset.x, info.offset.y) > 6) dragged.current = true;
     if (idleControls.current) idleControls.current.stop();
     // Negated: CSS `rotate` is clockwise-positive in a Y-down coordinate
     // system, so a positive rotation on a top-pinned pivot swings a hanging
@@ -96,24 +106,79 @@ export default function LanyardBadge() {
   };
 
   return (
-    <div className="lanyard" aria-hidden="true">
+    <div className="lanyard">
       <motion.div className="lanyard__pivot" style={{ rotate }}>
-        <div className="lanyard__strap">
+        <div className="lanyard__strap" aria-hidden="true">
           <span className="lanyard__strap-label">SUNISHTH BHOGAL · SUNISHTH BHOGAL ·</span>
         </div>
         <div className="lanyard__ring" />
 
         <motion.div
           className="lanyard__card"
+          role="button"
+          tabIndex={0}
+          aria-pressed={flipped}
+          aria-label={
+            flipped
+              ? `Badge, back: off the clock, ${SCENES[current].label.toLowerCase()}. Flip to front.`
+              : "Badge: Sunishth Bhogal, Software Engineer. Flip to see the back."
+          }
+          onPointerDown={() => {
+            dragged.current = false;
+          }}
+          onClick={() => {
+            if (!dragged.current) flip();
+          }}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              flip();
+            }
+          }}
           onPan={reduceMotion ? undefined : handlePan}
           onPanEnd={reduceMotion ? undefined : handlePanEnd}
         >
-          <div className="lanyard__monogram">SB</div>
-          <div className="lanyard__name">Sunishth Bhogal</div>
-          <div className="lanyard__title">SOFTWARE ENGINEER</div>
-          <img src={Logo} alt="" className="lanyard__logo" />
+          <motion.div
+            className="lanyard__flip"
+            initial={false}
+            animate={{ rotateY: flipped ? 180 : 0 }}
+            transition={reduceMotion ? { duration: 0 } : { type: "spring", stiffness: 120, damping: 15 }}
+          >
+            <div className="lanyard__face">
+              <div className="lanyard__monogram">SB</div>
+              <div className="lanyard__name">Sunishth Bhogal</div>
+              <div className="lanyard__title">SOFTWARE ENGINEER</div>
+              <div className="lanyard__hint">flip me ↻</div>
+            </div>
+            <div className="lanyard__face lanyard__face--back">
+              <BadgeScene index={current} playing={flipped} />
+            </div>
+          </motion.div>
         </motion.div>
       </motion.div>
+
+      <style>{`
+        .lanyard .lanyard__card{
+          width: 168px; height: 176px; padding: 0;
+          background: none; border: 0; box-shadow: none; border-radius: 16px;
+          perspective: 900px; cursor: pointer; user-select: none; -webkit-user-select: none;
+        }
+        .lanyard__card:focus-visible{ outline: 3px solid var(--accent); outline-offset: 4px; }
+        .lanyard__flip{ position: relative; width: 100%; height: 100%; transform-style: preserve-3d; }
+        .lanyard__face{
+          position: absolute; inset: 0; box-sizing: border-box; padding: 18px 16px;
+          display: flex; flex-direction: column; align-items: center; justify-content: center;
+          border-radius: 16px; color: #fff;
+          background: linear-gradient(165deg, #20273a, #0f1420);
+          box-shadow: 0 18px 34px rgba(15,20,32,.32);
+          backface-visibility: hidden; -webkit-backface-visibility: hidden;
+        }
+        .lanyard__face .lanyard__monogram{ margin: 0 0 8px; font-size: 32px; line-height: 1; }
+        .lanyard__face .lanyard__name{ font-size: 14.5px; }
+        .lanyard__face .lanyard__title{ font-size: 9.5px; color: #A9B4CC; }
+        .lanyard__hint{ margin-top: 14px; font-size: 11.5px; font-weight: 600; color: #8FB4FF; }
+        .lanyard__face--back{ transform: rotateY(180deg); background: #14285F; }
+      `}</style>
     </div>
   );
 }

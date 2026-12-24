@@ -135,7 +135,7 @@ export default function Intro({ onSeeProjects }) {
 
         /* the badge hangs from the top of the page and ends level with the photo */
         .intro-badge{ position: relative; }
-        .intro-badge .lanyard{ display: block; left: 84px; margin-left: -69px; top: calc(-1 * var(--intro-top) - 8px); bottom: 0; }
+        .intro-badge .lanyard{ display: block; left: 84px; margin-left: -84px; top: calc(-1 * var(--intro-top) - 8px); bottom: 0; }
         .intro-badge .lanyard__pivot{ height: 100%; }
         .intro-badge .lanyard__strap{ flex: 1 1 0; min-height: 0; height: auto; }
         .intro-badge .lanyard__ring, .intro-badge .lanyard__card{ flex: none; }
