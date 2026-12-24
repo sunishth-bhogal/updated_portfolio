@@ -67,8 +67,9 @@ export default function ContactSplash({
           padding: clamp(40px, 8vw, 88px) 0 clamp(56px, 9vw, 100px);
           text-align: center;
         }
-        .cs2-inner{ width: min(720px, 92vw); margin: 0 auto; }
+        .cs2-inner{ width: min(720px, 100%); margin: 0 auto; }
         .cs2-title{
+          text-align: center !important; /* older global h2 rules left-align it */
           margin: 0 0 10px;
           font-weight: 800;
           font-size: clamp(28px, 4.4vw, 44px);

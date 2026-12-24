@@ -2,6 +2,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { motion, useReducedMotion } from "framer-motion";
+import StocksPanel from "./StocksPanel";
 import BrooklynBridge from "./assets/BrooklynBridge.jpg";
 import NiagaraFalls from "./assets/NiagaraFalls.jpg";
 import EmpireState from "./assets/EmpireState.jpg";
@@ -143,6 +144,8 @@ export default function CreateShowcase() {
               </span>
             </Link>
           </motion.div>
+
+          <StocksPanel />
         </div>
       </div>
 
@@ -154,7 +157,7 @@ export default function CreateShowcase() {
            padding this section out to nearly a full screen of empty space
            below the cards. */
         .tabs-outer{ background: transparent; }
-        .tabs-container{ max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+        .tabs-container{ width: 100%; }
 
         .tabs-grid{
           display: grid;
@@ -246,12 +249,15 @@ export default function CreateShowcase() {
         .tabs-collage{
           position: relative;
           flex: 1;
-          min-height: 190px;
-          margin-bottom: 12px;
+          min-height: 260px;
+          margin-bottom: 16px;
         }
         .tabs-photo{
           position: absolute;
-          width: 58%;
+          /* sized from the collage, so photos never cover the caption or link */
+          box-sizing: border-box;
+          height: calc(100% - 28px);
+          max-width: 36%;
           aspect-ratio: 4 / 5;
           object-fit: cover;
           border-radius: 4px;
@@ -259,12 +265,12 @@ export default function CreateShowcase() {
           padding: 6px 6px 18px;
           box-shadow: 0 10px 22px rgba(17,24,39,.18);
         }
-        .tabs-photo--a{ left: 2%; top: 4px; transform: rotate(-6deg); z-index: 1; }
-        .tabs-photo--b{ left: 26%; top: 26px; transform: rotate(4deg); z-index: 2; }
-        .tabs-photo--c{ left: 48%; top: 2px; transform: rotate(-2deg); z-index: 3; }
-        .tabs-card--photo .tabs-card-link:hover .tabs-photo--a{ transform: rotate(-9deg) translateY(-3px); }
-        .tabs-card--photo .tabs-card-link:hover .tabs-photo--b{ transform: rotate(6deg) translateY(-3px); }
-        .tabs-card--photo .tabs-card-link:hover .tabs-photo--c{ transform: rotate(-4deg) translateY(-3px); }
+        .tabs-photo--a{ left: 4%; top: 8px; transform: rotate(-6deg); z-index: 1; }
+        .tabs-photo--b{ left: 32%; top: 18px; transform: rotate(4deg); z-index: 2; }
+        .tabs-photo--c{ left: 60%; top: 8px; transform: rotate(-2deg); z-index: 3; }
+        .tabs-card--photo .tabs-card-link:hover .tabs-photo--a{ transform: rotate(-7.5deg) translateY(-3px); }
+        .tabs-card--photo .tabs-card-link:hover .tabs-photo--b{ transform: rotate(5deg) translateY(-3px); }
+        .tabs-card--photo .tabs-card-link:hover .tabs-photo--c{ transform: rotate(-3deg) translateY(-3px); }
         .tabs-photo, .tabs-card--photo .tabs-card-link:hover .tabs-photo--a,
         .tabs-card--photo .tabs-card-link:hover .tabs-photo--b,
         .tabs-card--photo .tabs-card-link:hover .tabs-photo--c{

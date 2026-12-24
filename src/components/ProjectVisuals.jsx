@@ -1,17 +1,18 @@
 // src/components/ProjectVisuals.jsx
-// Visuals for the three lead projects, shared by the hero preview and the
+// Visuals for the lead projects, shared by the hero preview and the
 // Projects section.
 //
 // Honesty rules:
 // - UW Study Spots uses REAL screenshots of the live site (uwstudyspots.vercel.app).
+// - Decision Brief uses REAL screenshots of its demo mode, whose holdings and
+//   prices are made up. It says so on screen.
 // - Draftfolio has no public deployment yet, so it gets an interface SKETCH
 //   built from the repo's real design (ledger, invariants, explainer). It is
 //   labelled as a sketch on screen and its figures are placeholders.
-// - NHL Predictions renders real rows copied from predictions_2026-01-14.csv
-//   in the NHL-Game-Predictor repo, and says so on screen.
 import React from "react";
 import uwHome from "./assets/projects/uwss-home.jpg";
 import uwMap from "./assets/projects/uwss-map.jpg";
+import decisionBrief from "./assets/projects/decision-brief.jpg";
 
 export const LEAD_PROJECTS = [
   {
@@ -21,7 +22,7 @@ export const LEAD_PROJECTS = [
     kind: "Live product",
     tagline: "Find a good study spot before you waste the walk.",
     url: "https://uwstudyspots.vercel.app/",
-    urlLabel: "Visit the live site",
+    urlLabel: "Live site",
     repo: "https://github.com/sunishth-bhogal/uw-study-spots",
     problem:
       "Waterloo students walk across campus only to find their study spot is packed or loud.",
@@ -29,6 +30,23 @@ export const LEAD_PROJECTS = [
       "A campus map of study spaces with live busyness where data exists, plus quick student reports on quietness, seating and crowd levels. A scheduled job refreshes occupancy, and each spot keeps a history.",
     outcome: "Used by 200+ students a month at Waterloo.",
     stack: ["Next.js", "TypeScript", "Supabase", "Leaflet", "Recharts"],
+  },
+  {
+    id: "decision-brief",
+    title: "Decision Brief",
+    short: "Decision Brief",
+    kind: "Chrome extension",
+    tagline: "What should I know before I decide on this stock?",
+    url: null,
+    urlLabel: null,
+    repo: "https://github.com/sunishth-bhogal/Decision-Brief",
+    problem:
+      "A stock page tells you about the company. It doesn't tell you how a trade would change your own portfolio, what's new since you last looked, or why you bought in the first place.",
+    built:
+      "A side panel that reads your holdings from Wealthsimple or a CSV and shows how a buy or sell changes your position size and limits. It pulls revenue, profit and new filings from SEC EDGAR with links to the source, and puts your past notes beside the new data. Holdings and notes are stored in your browser.",
+    outcome:
+      "Shows how a trade changes your portfolio before you make it. Backed by 142 automated tests.",
+    stack: ["JavaScript", "Chrome Extensions", "SEC EDGAR", "Chrome on-device AI", "Claude API"],
   },
   {
     id: "draftfolio",
@@ -44,23 +62,8 @@ export const LEAD_PROJECTS = [
     built:
       "A simulated sports market for virtual NBA player assets, traded with fake money. It runs on an append-only brokerage ledger with Decimal money, idempotent orders, and positions rebuilt from the log. Prices come from real box scores and every price movement gets a plain-language explanation.",
     outcome:
-      "Six ledger invariants, such as “cash + market value = equity” and “replaying the log reproduces live state,” are checked by property-based tests over thousands of generated trade sequences. CI runs the tests and a production build on every push.",
+      "Every trade is recorded so the books always balance, checked across thousands of simulated trades.",
     stack: ["FastAPI", "Postgres", "Redis", "Next.js", "Hypothesis"],
-  },
-  {
-    id: "nhl",
-    title: "NHL Predictions",
-    short: "NHL model",
-    kind: "Model",
-    tagline: "Win probabilities for every game left on the schedule.",
-    url: null,
-    urlLabel: null,
-    repo: "https://github.com/sunishth-bhogal/NHL-Game-Predictor",
-    problem: "As a Leafs fan, I wanted an honest read on how the rest of the season might go.",
-    built:
-      "A Python pipeline that pulls games from the NHL API, builds Elo ratings and rolling 10-game form, and fits a logistic regression to predict each game's home-win probability and a likely score.",
-    outcome: "One run produced predictions for 578 upcoming games.",
-    stack: ["Python", "Pandas", "scikit-learn", "NHL API"],
   },
 ];
 
@@ -96,6 +99,23 @@ export function UWStudySpotsShot({ variant = "home" }) {
   );
 }
 
+/* ---------- Decision Brief: real screenshots of its demo mode ---------- */
+export function DecisionBriefShot() {
+  return (
+    <BrowserFrame
+      address="decision brief · chrome extension"
+      note="Demo mode with made-up holdings and prices"
+    >
+      <img
+        className="pv-img"
+        src={decisionBrief}
+        alt="Two Decision Brief screens: a portfolio summary with a one-month chart, and a stock brief showing position size against a 10% limit."
+        loading="lazy"
+      />
+    </BrowserFrame>
+  );
+}
+
 /* ---------- Draftfolio: labelled interface sketch ---------- */
 const LEDGER_ROWS = [
   { id: "tx_0412", type: "BUY", what: "Player asset A × 10" },
@@ -113,7 +133,7 @@ export function DraftfolioSketch() {
   return (
     <BrowserFrame
       address="draftfolio · local build"
-      note="Interface sketch based on the repo's design. Not a screenshot, and the values are placeholders."
+      note="Design sketch with placeholder values"
       className="pv-frame--sketch"
     >
       <div className="dfs">
@@ -174,64 +194,9 @@ export function DraftfolioSketch() {
   );
 }
 
-/* ---------- NHL Predictions: real rows from the repo ---------- */
-// Copied verbatim (rounded) from predictions_2026-01-14.csv.
-const NHL_ROWS = [
-  { date: "Jan 14", away: "SEA", home: "NJD", p: 0.546, score: "SEA 4 – NJD 2" },
-  { date: "Jan 14", away: "OTT", home: "NYR", p: 0.502, score: "OTT 3 – NYR 4 (OT)" },
-  { date: "Jan 14", away: "PHI", home: "BUF", p: 0.532, score: "PHI 3 – BUF 4" },
-  { date: "Jan 14", away: "VGK", home: "LAK", p: 0.525, score: "VGK 4 – LAK 3" },
-  { date: "Jan 15", away: "SEA", home: "BOS", p: 0.548, score: "SEA 3 – BOS 4 (OT)" },
-  { date: "Jan 15", away: "DAL", home: "UTA", p: 0.464, score: "DAL 2 – UTA 4" },
-];
-
-export function NhlSketch() {
-  return (
-    <BrowserFrame
-      address="predictions_2026-01-14.csv"
-      note="Real model output from the repo's predictions file, shown as a table."
-      className="pv-frame--data"
-    >
-      <div className="nhl">
-        <div className="nhl-head">
-          <p className="nhl-title">Upcoming games</p>
-          <p className="nhl-sub">Elo + 10-game form → logistic regression</p>
-        </div>
-        <table className="nhl-table">
-          <thead>
-            <tr>
-              <th scope="col">Date</th>
-              <th scope="col">Matchup</th>
-              <th scope="col" className="num">Home win</th>
-              <th scope="col" className="nhl-hide-sm">Predicted score</th>
-            </tr>
-          </thead>
-          <tbody>
-            {NHL_ROWS.map((r) => (
-              <tr key={r.date + r.home}>
-                <td className="nhl-date">{r.date}</td>
-                <td>
-                  {r.away} <span className="nhl-at">@</span> <b>{r.home}</b>
-                </td>
-                <td className="num">
-                  <span className="nhl-bar" aria-hidden="true">
-                    <span style={{ width: `${Math.round(r.p * 100)}%` }} />
-                  </span>
-                  {Math.round(r.p * 100)}%
-                </td>
-                <td className="nhl-hide-sm nhl-score">{r.score}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    </BrowserFrame>
-  );
-}
-
 export function ProjectVisual({ id, variant }) {
   if (id === "uw-study-spots") return <UWStudySpotsShot variant={variant} />;
+  if (id === "decision-brief") return <DecisionBriefShot />;
   if (id === "draftfolio") return <DraftfolioSketch />;
-  if (id === "nhl") return <NhlSketch />;
   return null;
 }

@@ -3445,17 +3445,6 @@ html, body, #root{ min-height: 100%; }
   pointer-events: none;
 }
 
-/* Add on the main content wrapper */
-.main-band::before {
-  content: "";
-  position: fixed; inset: 0;
-  pointer-events: none;
-  /* faint vignette to suppress busy edges */
-  background:
-    radial-gradient(1200px 600px at 50% 30%, rgba(0,0,0,0.35), transparent 70%),
-    linear-gradient(to bottom, rgba(0,0,0,0.18), rgba(0,0,0,0.18));
-  z-index: -1; /* sits above stars but below content */
-}
 
 
 /* =========================

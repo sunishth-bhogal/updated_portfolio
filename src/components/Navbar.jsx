@@ -99,7 +99,7 @@ export default function Navbar() {
       // at the section's edge leaves an awkward empty gap before the actual
       // content — nudge those a bit further down so the heading lands closer
       // to the header instead of the section boundary.
-      const extraOffset = cleanId === "about" ? 80 : 0;
+      const extraOffset = cleanId === "about" ? 40 : 0;
 
       const doScroll = (el) => {
         if (!el) return;
@@ -158,17 +158,10 @@ export default function Navbar() {
 
     const pickActive = () => {
       const ty = getTargetY();
-      let bestId = null,
-        bestDelta = Infinity;
+      // The current section is the last one whose top has passed the header.
+      let bestId = els[0].id;
       for (const el of els) {
-        const r = el.getBoundingClientRect();
-        const overlaps = r.bottom > 0 && r.top < window.innerHeight;
-        if (!overlaps) continue;
-        const delta = Math.abs(r.top - ty);
-        if (delta < bestDelta) {
-          bestDelta = delta;
-          bestId = el.id;
-        }
+        if (el.getBoundingClientRect().top <= ty) bestId = el.id;
       }
       if (bestId && bestId !== active) setActive(bestId);
     };
@@ -508,6 +501,12 @@ export default function Navbar() {
           --nav-border-color: var(--line, #DDDAD3);
           --nav-shadow: 0 16px 36px rgba(17,24,39,.12);
           --nav-bg: rgba(255,255,255,.97);
+          /* only the capsule shows: drop the full-width bar behind it */
+          background: none;
+          border: 0;
+          box-shadow: none;
+          -webkit-backdrop-filter: none;
+          backdrop-filter: none;
         }
 
         .nav-header{

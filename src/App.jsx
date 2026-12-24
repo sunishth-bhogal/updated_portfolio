@@ -113,7 +113,7 @@ function HomePage() {
     const headerH = header ? header.getBoundingClientRect().height : 0;
     // About's own top padding leaves a gap when landing right at the section
     // edge, so nudge it a bit further down — mirrors the same offset in Navbar.
-    const extraOffset = id === "about" ? 80 : 0;
+    const extraOffset = id === "about" ? 40 : 0;
     const y = el.getBoundingClientRect().top + window.pageYOffset - headerH - 6 + extraOffset;
     window.scrollTo({ top: y, behavior: "smooth" });
   };
@@ -133,7 +133,7 @@ function HomePage() {
               each land a beat after the name has already landed. */}
           <motion.span className="hero__badge" {...fadeUp(0.34, reduceMotion)}>
             <span className="hero__badge-dot" aria-hidden="true" />
-            Software Engineer @ TD
+            Software Engineer Intern @ TD Securities
           </motion.span>
 
           <motion.span className="hero__eyebrow" {...fadeUp(0.4, reduceMotion)}>
@@ -208,18 +208,17 @@ function HomePage() {
       <div className="main-band">
         {/* About */}
         <section id="about" className="section section-dark anchor-offset">
-          <Reveal className="section__content">
-            <AboutV2 />
-          </Reveal>
+          <div className="section__container">
+            <Reveal className="section__content">
+              <AboutV2 />
+            </Reveal>
+          </div>
         </section>
 
         {/* Professional Experience */}
-        <section id="experiences" className="section section-dark anchor-offset">
+        <section id="experiences" aria-label="Experience" className="section section-dark anchor-offset">
           <div className="section__container">
-            <Reveal as="h2" className="section__title" data-underline="true" y={16}>
-              Experience
-            </Reveal>
-            <Reveal className="section__content" delay={0.12}>
+            <Reveal className="section__content">
               <ExperienceTimeline />
             </Reveal>
           </div>
@@ -237,7 +236,7 @@ function HomePage() {
               The Other Tabs
             </Reveal>
             <Reveal as="p" className="section__subtitle" y={12} delay={0.06}>
-              Photos I take, thoughts I keep, and things I'm working toward.
+              Photos I take, thoughts I keep, stocks I follow, and things I'm working toward.
             </Reveal>
             <Reveal className="section__content" delay={0.12}>
               <CreateShowcase />

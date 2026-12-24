@@ -310,12 +310,12 @@ export default function CurrentActivity() {
           color: var(--text-2, #5F6672);
         }
 
-        .activity-panel__head{ display:flex; align-items:center; justify-content:space-between; gap:8px; }
+        .activity-panel__head{ display:flex; align-items:center; justify-content:space-between; gap:8px; white-space:nowrap; }
 
         /* Spotify and GitHub sit on one equal-height row (default flex
            stretch); Spotify just gets a bigger share of the width. */
-        .activity-panel--spotify{ flex-grow: 1.25; }
-        .activity-panel--github{ flex-grow: 1; }
+        .activity-panel--spotify{ flex-grow: 1; }
+        .activity-panel--github{ flex-grow: 1.35; }
         .activity-panel--spotify{
           flex-direction: row;
           align-items: center;
