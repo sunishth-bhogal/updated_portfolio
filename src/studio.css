@@ -387,3 +387,59 @@
 
 /* keep the intro line from leaving stray words on a second line */
 #create .section__subtitle{ max-width: none; text-wrap: balance; }
+
+/* ===================== PHONES ===================== */
+@media (max-width: 680px){
+  :root{ --studio-pad: 24px; --intro-top: 24px; }
+
+  /* intro: full-width photo, then text with room to breathe */
+  .first-screen .intro{ gap: 28px; }
+  .first-screen .intro-photo{ width: 100%; aspect-ratio: 6 / 5; object-position: 50% 42%; border-radius: 20px; }
+  .first-screen .intro-copy .hero__badge{ margin-bottom: 20px; padding: 9px 15px; font-size: 13px; }
+  .first-screen .intro .intro-name{ font-size: clamp(38px, 11.4vw, 56px); }
+  .first-screen .intro .intro-line{ margin-top: 14px; font-size: 21px; }
+  .first-screen .intro .intro-bio{ margin-top: 18px; font-size: 16.5px; line-height: 1.65; }
+  .first-screen .intro-actions{ display: grid; gap: 14px; margin-top: 28px; }
+  .first-screen .intro-actions .hero__projects-cta{ justify-content: center; min-height: 52px; font-size: 16px; }
+  .first-screen .intro-socials{ display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .first-screen .intro-socials a{ width: auto; height: 50px; border-radius: 13px; }
+
+  /* Now / Previously: role, company and details each get their own line */
+  #experiences.section.section-dark{ padding-top: 72px; padding-bottom: 24px !important; }
+  .first-screen .xp4{ gap: 48px; }
+  .first-screen .xp4-label{ margin-bottom: 8px; }
+  .first-screen .xp4-list > li + li{ border-top: 1px solid var(--line); }
+  .first-screen .xp4-row{ padding: 18px 0; font-size: 15.5px; }
+  .first-screen .xp4-company{ display: block; margin-top: 7px; font-size: 18.5px; line-height: 1.4; }
+  .first-screen .xp4-company .xp4-logo{ margin-left: 0; }
+  .first-screen .xp4-meta{ display: block; margin: 5px 0 0; font-size: 14px; }
+  .now-grid{ gap: 48px; }
+  .now-side{ max-width: none; }
+  .now-side .gh-grid{ width: 100%; box-sizing: border-box; }
+  .now-side .gh-week{ flex: 1 1 0; min-width: 0; }
+  .now-side .gh-day{ width: 100%; height: auto; aspect-ratio: 1; }
+
+  /* sections */
+  .first-screen{ margin-bottom: 64px; }
+  .pj2-head{ gap: 14px; margin-bottom: 28px; }
+  .pj2-title{ font-size: 42px; }
+  .pj2-lead{ gap: 28px; }
+  .pjl-body{ padding: 20px 6px 8px; }
+  .pjl-tagline{ margin-top: 9px; font-size: 16.5px; }
+  .pjl-outcome{ margin-top: 12px; font-size: 15.5px; line-height: 1.6; }
+  .pjl-actions{ padding-top: 24px; }
+  .pjl-toggle{ min-height: 44px; }
+  .pj2{ margin-bottom: 72px; }
+
+  /* The Other Tabs */
+  #create .tabs-grid{ gap: 32px; }
+  #create .tabs-collage{ min-height: 206px; margin-bottom: 20px; }
+  #create .tabs-photo{ max-width: 42%; }
+  #create .tabs-photo--a{ left: 0; }
+  #create .tabs-photo--b{ left: 29%; }
+  #create .tabs-photo--c{ left: 58%; }
+  #create .tabs-moment .hm-card{ min-height: 340px; }
+  #create .tabs-moment .hm-caption{ letter-spacing: .08em; }
+  #create .stk-tile{ padding-inline: 22px; }
+  #create .stk-tile:first-child{ padding-left: 0; }
+}
