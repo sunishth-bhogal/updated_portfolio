@@ -1,0 +1,87 @@
+/* dark.css
+   The dark version. It follows the visitor's system setting on its own: everything
+   here only applies when their device is in dark mode. Loaded last (see App.jsx). */
+@media (prefers-color-scheme: dark){
+  :root{
+    color-scheme: dark;
+
+    --brand-600: #A9C4FF;
+    --brand-500: #8AB0FF;
+    --brand-400: #8AB0FF;
+    --accent: #8AB0FF;
+
+    --text-1: #F3F0E9;
+    --text-2: #B9B4A9;
+    --text-3: #969085;
+
+    --bg-1: #181715; /* page: warm charcoal, not black */
+    --bg-2: #181715;
+    --bg-3: #22211E;
+    --panel: #22211E; /* cards sit one step above the page */
+    --highlight: #26314B;
+
+    --line: #38352F;
+    --ring: #8AB0FF;
+
+    --shadow-1: 0 6px 20px rgba(0,0,0,.35);
+    --shadow-2: 0 14px 36px rgba(0,0,0,.45);
+
+    --ink: #F3F0E9;
+    --ink-2: #CFCABF;
+  }
+
+  /* embeds paint a white box unless their scheme matches the frame's */
+  iframe{ color-scheme: light; }
+
+  /* solid blue buttons keep dark text on the lighter blue */
+  html body .pj-filter.is-active, html body .nb-filter.is-active, html body .note__head:hover .note__num, html body .note.is-open .note__num{ color: #10192E; }
+
+  /* intro */
+  html body .hero__badge{ background: #16281E; border-color: #2B4B39; color: #8FDDB0; }
+  html body .intro-socials a[aria-label="GitHub"], html body .intro-socials a[aria-label="X"]{ box-shadow: inset 0 0 0 1px #3A4256; }
+  html body .intro-bio .xp4-logo img{ box-sizing: border-box; padding: 2px; border-radius: 6px; background: #F7F5F0; } /* the goose pin is black */
+  html body .xp4-company{ color: color-mix(in srgb, var(--brand) 52%, #fff); }
+  html body .stk-tile-head a{ color: color-mix(in srgb, var(--c) 58%, #fff); }
+  html body .stk-tile-head a:hover, html body .stk-tile-head a:focus-visible{ color: var(--text-1); }
+
+  /* hanging badge: a lifted navy with a fine edge so it stands off the page */
+  html body .lanyard__face{ background: linear-gradient(165deg, #2B3550, #1A2134); box-shadow: 0 18px 34px rgba(0,0,0,.5), inset 0 0 0 1px rgba(255,255,255,.09); }
+  html body .lanyard__face--back{ background: #14285F; }
+
+  /* photo prints stay white, like real prints */
+  html body .ppl-print{ background: #F7F5F0; box-shadow: 0 12px 28px rgba(0,0,0,.5); }
+  html body .ppl-print figcaption{ color: #111827; }
+  html body .tabs-photo{ background: #F7F5F0; }
+
+  html body .eq{ background: #2563EB; }
+
+  /* github squares and loading bars */
+  html body .gh-day[data-level="0"]{ background: rgba(255,255,255,.07); }
+  html body .activity-panel__head a:hover{ background: rgba(255,255,255,.06); }
+
+  /* projects */
+  html body .pjl{ background: var(--panel); }
+  html body .pv-bar{ background: #2C2A26; }
+  html body .pv-dots i{ background: #4A463F; }
+  html body .dfs{ background: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px) 0 0 / 100% 22px, #1D1C1A; }
+  html body .dfs-card{ background: var(--panel); }
+  html body .dfs-skel{ background: rgba(255,255,255,.14); }
+  html body .dfs-chip{ background: rgba(138,176,255,.16); color: #A9C4FF; }
+  html body .dfs-btn{ color: var(--bg-1); }
+  html body .dfs-type--buy{ color: #6FD69A; }
+  html body .dfs-type--sell{ color: #FF9C93; }
+  html body .pjl:hover{ border-color: rgba(138,176,255,.45); box-shadow: 0 24px 60px -28px rgba(0,0,0,.7); }
+  html body .pjl-toggle:hover{ color: var(--bg-1); }
+  html body .pjl-toggle-icon{ color: var(--bg-1); }
+  html body .pjl-toggle:hover .pjl-toggle-icon{ background: var(--bg-1); color: var(--ink); }
+
+  /* the concert card is a photo, so it keeps its own light-on-dark colours */
+  html body .hm-card, html body .hm-backdrop, html body .hm-modal{ --bg-1: #F6F4EF; --ink: #0F172A; --accent: #2563EB; }
+
+  /* other tabs */
+  html body .tabs-peek{ filter: drop-shadow(0 0 1px #CFCABF) drop-shadow(0 0 1px #CFCABF); }
+  html body .tabs-sticky{ background: #2C2740; border-color: rgba(167,145,255,.3); color: #D6CBFF; box-shadow: none; }
+
+  /* growth */
+  html body .lip{ --lip-amber: #F0A862; }
+}

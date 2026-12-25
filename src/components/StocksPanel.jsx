@@ -6,21 +6,35 @@ import React from "react";
 import { motion, useInView, useReducedMotion } from "framer-motion";
 
 const WATCHING = [
-  { ticker: "NVDA", name: "NVIDIA", color: "#4D7C0F", rgb: "77,124,15", question: "Can it keep growing this fast as its biggest customers design their own chips?" },
-  { ticker: "MU", name: "Micron", color: "#2563EB", rgb: "37,99,235", question: "Has AI changed the memory cycle, or just made this upswing longer?" },
-  { ticker: "AMZN", name: "Amazon", color: "#C2570C", rgb: "194,87,12", question: "Will AWS growth pay back what it's spending on AI?" },
-  { ticker: "SOFI", name: "SoFi", color: "#0E7490", rgb: "14,116,144", question: "Can fees overtake lending as the bigger part of the business?" },
+  { ticker: "NVDA", name: "NVIDIA", color: "#4D7C0F", rgb: "77,124,15", darkRgb: "163,214,92", question: "Can it keep growing this fast as its biggest customers design their own chips?" },
+  { ticker: "MU", name: "Micron", color: "#2563EB", rgb: "37,99,235", darkRgb: "138,176,255", question: "Has AI changed the memory cycle, or just made this upswing longer?" },
+  { ticker: "AMZN", name: "Amazon", color: "#C2570C", rgb: "194,87,12", darkRgb: "245,164,108", question: "Will AWS growth pay back what it's spending on AI?" },
+  { ticker: "SOFI", name: "SoFi", color: "#0E7490", rgb: "14,116,144", darkRgb: "103,205,226", question: "Can fees overtake lending as the bigger part of the business?" },
 ];
 
 const WIDGET_SRC =
   "https://s3.tradingview.com/external-embedding/embed-widget-mini-symbol-overview.js";
 
-function Chart({ stock, load }) {
+// Follows the system light/dark setting, including if it changes while the page is open.
+const DARK_QUERY = "(prefers-color-scheme: dark)";
+function usePrefersDark() {
+  const [dark, setDark] = React.useState(() => window.matchMedia(DARK_QUERY).matches);
+  React.useEffect(() => {
+    const mq = window.matchMedia(DARK_QUERY);
+    const onChange = () => setDark(mq.matches);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
+  return dark;
+}
+
+function Chart({ stock, load, dark }) {
   const ref = React.useRef(null);
 
   React.useEffect(() => {
     const host = ref.current;
     if (!load || !host) return undefined;
+    const rgb = dark ? stock.darkRgb : stock.rgb;
     host.innerHTML = '<div class="tradingview-widget-container__widget"></div>';
     const script = document.createElement("script");
     script.src = WIDGET_SRC;
@@ -31,18 +45,18 @@ function Chart({ stock, load }) {
       height: "100%",
       locale: "en",
       dateRange: "3M",
-      colorTheme: "light",
+      colorTheme: dark ? "dark" : "light",
       isTransparent: true,
       autosize: true,
-      trendLineColor: stock.color,
-      underLineColor: `rgba(${stock.rgb},0.18)`,
-      underLineBottomColor: `rgba(${stock.rgb},0)`,
+      trendLineColor: `rgb(${rgb})`,
+      underLineColor: `rgba(${rgb},0.18)`,
+      underLineBottomColor: `rgba(${rgb},0)`,
     });
     host.appendChild(script);
     return () => {
       host.innerHTML = "";
     };
-  }, [load, stock]);
+  }, [load, stock, dark]);
 
   // The widget rewrites its container's height, so a fixed-height wrapper holds the space.
   return (
@@ -56,6 +70,7 @@ export default function StocksPanel() {
   const ref = React.useRef(null);
   const near = useInView(ref, { once: true, margin: "300px" }); // load charts only when close
   const reduce = useReducedMotion();
+  const dark = usePrefersDark();
 
   return (
     <motion.div
@@ -87,7 +102,7 @@ export default function StocksPanel() {
                 {s.name} <span aria-hidden="true">↗</span>
               </a>
             </div>
-            <Chart stock={s} load={near} />
+            <Chart stock={s} load={near} dark={dark} />
             <p>{s.question}</p>
           </article>
         ))}

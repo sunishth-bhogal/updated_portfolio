@@ -9,17 +9,20 @@ const UNDERLINE =
   "M156 315C546 175 1039 146 1455 96C1091 209 650 277 156 315Z";
 
 export default function SignatureLogo({ className = "" }) {
+  // once it has signed, drop the animation so nothing can replay it or leave it hidden
+  const [signed, setSigned] = React.useState(false);
+
   return (
-    <svg className={`sig ${className}`} viewBox="-31 -650 1514 1003" aria-hidden="true">
+    <svg className={`sig ${signed ? "" : "is-signing"} ${className}`} viewBox="-31 -650 1514 1003" aria-hidden="true">
       <path className="sig-ink" d={LETTERS} fill="currentColor" stroke="currentColor" strokeWidth="20" strokeLinejoin="round" />
-      <path className="sig-line" d={UNDERLINE} />
+      <path className="sig-line" d={UNDERLINE} onAnimationEnd={() => setSigned(true)} />
       <style>{`
         .sig{ display: block; overflow: visible; }
         .sig-line{ fill: var(--sig-accent, #8FB4FF); }
-        .sig-ink, .sig-line{ animation: sig-write .9s cubic-bezier(.6,.1,.3,1) .7s both; transform-box: fill-box; }
-        .sig-line{ animation-duration: .4s; animation-delay: 1.55s; }
+        .is-signing .sig-ink, .is-signing .sig-line{ animation: sig-write .9s cubic-bezier(.6,.1,.3,1) .7s both; transform-box: fill-box; }
+        .is-signing .sig-line{ animation-duration: .4s; animation-delay: 1.55s; }
         @keyframes sig-write{ from{ clip-path: inset(-20% 105% -20% -5%); } to{ clip-path: inset(-20% -5% -20% -5%); } }
-        @media (prefers-reduced-motion: reduce){ .sig-ink, .sig-line{ animation: none; } }
+        @media (prefers-reduced-motion: reduce){ .is-signing .sig-ink, .is-signing .sig-line{ animation: none; } }
       `}</style>
     </svg>
   );

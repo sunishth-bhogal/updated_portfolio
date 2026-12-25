@@ -24,6 +24,7 @@ import { Analytics } from "@vercel/analytics/react";
 
 import "./styles.css";
 import "./studio.css";
+import "./dark.css";
 
 /* ---------- Scroll to hash targets (keeps SPA smooth) ---------- */
 function ScrollManager() {
