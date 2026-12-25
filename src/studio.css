@@ -373,7 +373,7 @@
   .first-screen .intro .intro-name{ font-size: min(5.3vw, 10svh, 78px); }
   .first-screen .intro .intro-line{ margin-top: clamp(8px, 1.6svh, 14px); font-size: min(2vw, 3.6svh, 28px); }
   .first-screen .intro .intro-bio{ margin-top: clamp(8px, 1.6svh, 14px); font-size: clamp(15px, 2.1svh, 16.5px); line-height: 1.55; }
-  .first-screen .intro-actions{ margin-top: clamp(14px, 2.7svh, 24px); }
+  .first-screen .intro .intro-actions{ padding-top: clamp(14px, 2.7svh, 24px); }
 
   .first-screen .xp4{ gap: clamp(16px, 3.6svh, 34px); }
   .first-screen .xp4-label{ margin-bottom: clamp(5px, 1.3svh, 12px); font-size: clamp(12.5px, 1.7svh, 14px); }
@@ -394,12 +394,12 @@
 
   /* intro: full-width photo, then text with room to breathe */
   .first-screen .intro{ gap: 28px; }
-  .first-screen .intro-photo{ width: 100%; aspect-ratio: 6 / 5; object-position: 50% 42%; border-radius: 20px; }
+  .first-screen .intro-photo{ width: 100%; aspect-ratio: 6 / 5; border-radius: 20px; }
   .first-screen .intro-copy .hero__badge{ margin-bottom: 20px; padding: 9px 15px; font-size: 13px; }
   .first-screen .intro .intro-name{ font-size: clamp(38px, 11.4vw, 56px); }
   .first-screen .intro .intro-line{ margin-top: 14px; font-size: 21px; }
   .first-screen .intro .intro-bio{ margin-top: 18px; font-size: 16.5px; line-height: 1.65; }
-  .first-screen .intro-actions{ display: grid; gap: 14px; margin-top: 28px; }
+  .first-screen .intro .intro-actions{ display: grid; gap: 14px; margin-top: 0; padding-top: 28px; }
   .first-screen .intro-actions .hero__projects-cta{ justify-content: center; min-height: 52px; font-size: 16px; }
   .first-screen .intro-socials{ display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
   .first-screen .intro-socials a{ width: auto; height: 50px; border-radius: 13px; }

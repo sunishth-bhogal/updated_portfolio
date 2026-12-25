@@ -46,7 +46,9 @@ export default function Intro({ onSeeProjects }) {
 
   return (
     <div className="intro">
-      <motion.img className="intro-photo" src={portrait} alt="Sunishth Bhogal" {...rise(0.1)} />
+      <motion.div className="intro-photo" {...rise(0.1)}>
+        <img src={portrait} alt="Sunishth Bhogal" />
+      </motion.div>
 
       <div className="intro-copy">
         <motion.span className="hero__badge" {...rise(0.16)}>
@@ -102,11 +104,16 @@ export default function Intro({ onSeeProjects }) {
         .intro{
           display: grid;
           /* third column: the badge hangs centred over the 372px cards below */
-          grid-template-columns: clamp(180px, 18vw, 250px) minmax(0, 1fr) 270px;
-          align-items: stretch; /* photo matches the text: pill at the top edge, buttons at the bottom */
+          --photo-h: clamp(236px, 37.7svh, 330px); /* the photo is always a 4:5 portrait */
+          grid-template-columns: calc(var(--photo-h) * .8) minmax(0, 1fr) 270px;
+          align-items: stretch; /* text spans the photo: pill at the top edge, buttons at the bottom */
           gap: clamp(24px, 3.2vw, 44px);
         }
-        .intro-photo{ display: block; width: 100%; height: 0; min-height: 100%; object-fit: cover; border-radius: 16px; }
+        .intro-photo{ position: relative; overflow: hidden; align-self: start; width: 100%; aspect-ratio: 4 / 5; border-radius: 16px; }
+        /* crops in from the full picture: head near the top, down to just below the arms */
+        .intro-photo img{ position: absolute; display: block; width: 131.6%; max-width: none; height: auto; left: -19%; top: -13.6%; }
+        .intro-copy{ display: flex; flex-direction: column; justify-content: space-between; }
+        .intro-copy .hero__badge{ align-self: flex-start; }
         .intro-copy .hero__badge{ margin: 0 0 18px; }
         .intro .intro-name{
           margin: 0 0 0 -.03em; /* optical: the S starts level with the pill */
@@ -122,6 +129,7 @@ export default function Intro({ onSeeProjects }) {
         .intro-bio .xp4-logo{ width: 22px; height: 22px; margin: 0 5px 0 1px; vertical-align: -5px; }
         .intro-bio .xp4-logo img{ border-radius: 0; background: none; }
         .intro-actions{ display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; margin-top: 24px; }
+        .intro .intro-actions{ margin-top: 0; padding-top: 24px; }
         .intro-actions .hero__projects-cta{ margin: 0; }
         .intro-socials{ display: flex; gap: 10px; }
         .intro-socials a{ display: grid; place-items: center; width: 44px; height: 44px; border-radius: 11px; color: #fff; transition: opacity .2s ease; }
@@ -135,12 +143,12 @@ export default function Intro({ onSeeProjects }) {
         .intro-badge .lanyard__ring, .intro-badge .lanyard__card{ flex: none; }
 
         @media (max-width: 1080px){
-          .intro{ grid-template-columns: 220px minmax(0, 1fr); }
+          .intro{ grid-template-columns: 232px minmax(0, 1fr); }
           .intro-badge{ display: none; }
         }
         @media (max-width: 680px){
           .intro{ grid-template-columns: minmax(0, 1fr); }
-          .intro-photo{ width: 170px; height: auto; min-height: 0; aspect-ratio: 4 / 5; }
+          .intro-photo img{ inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; }
         }
       `}</style>
     </div>
