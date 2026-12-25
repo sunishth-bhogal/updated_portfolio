@@ -346,6 +346,14 @@
 .now-side .activity-module{ flex-direction: column; max-width: none; margin: 0; gap: 16px; }
 .now-side .activity-panel{ flex: none; padding: 18px; border-radius: 16px; background: var(--panel); border-color: var(--line); box-shadow: 0 4px 14px rgba(17,24,39,.05); }
 .now-side .activity-panel__title{ font-size: 15px; }
+/* compact music card: small cover, and "Open in Spotify" appears in the corner on hover */
+.now-side .activity-panel--spotify{ position: relative; padding: 12px 14px !important; }
+.now-side .activity-panel--spotify .activity-panel__art{ width: 44px; height: 44px; border-radius: 9px; }
+.now-side .activity-panel--spotify .activity-panel__title{ font-size: 14px; }
+.now-side .activity-panel--spotify .eq{ width: 17px; height: 14px; }
+@media (hover: hover){
+  .now-side .activity-panel--spotify .activity-panel__link{ position: absolute; top: 13px; right: 14px; }
+}
 .now-side .gh-grid{ gap: 4px; padding: 6px 0; }
 .now-side .gh-week{ gap: 4px; }
 .now-side .gh-day{ width: 13px; height: 13px; border-radius: 3px; }
@@ -369,11 +377,10 @@
   .first-screen{ box-sizing: border-box; min-height: 100svh; margin-bottom: 72px; }
   .first-screen #experiences.section.section-dark{ padding-top: var(--first-gap); padding-bottom: 24px !important; }
 
-  .first-screen .intro-copy .hero__badge{ margin-bottom: clamp(10px, 2svh, 18px); padding-block: clamp(7px, 1.2svh, 10px); }
-  .first-screen .intro .intro-name{ font-size: min(5.3vw, 10svh, 78px); }
-  .first-screen .intro .intro-line{ margin-top: clamp(8px, 1.6svh, 14px); font-size: min(2vw, 3.6svh, 28px); }
-  .first-screen .intro .intro-bio{ margin-top: clamp(8px, 1.6svh, 14px); font-size: clamp(15px, 2.1svh, 16.5px); line-height: 1.55; }
-  .first-screen .intro .intro-actions{ padding-top: clamp(14px, 2.7svh, 24px); }
+  .first-screen .intro .intro-name{ font-size: min(4.4vw, 8.4svh, 64px); }
+  .first-screen .intro .intro-line{ margin-top: clamp(10px, 2svh, 18px); font-size: min(1.9vw, 3.4svh, 27px); }
+  .first-screen .intro .intro-bio{ margin-top: clamp(10px, 1.9svh, 17px); font-size: clamp(15px, 2.1svh, 17px); line-height: 1.55; }
+  .first-screen .intro .intro-actions{ padding-top: clamp(14px, 2.5svh, 22px); }
 
   .first-screen .xp4{ gap: clamp(16px, 3.6svh, 34px); }
   .first-screen .xp4-label{ margin-bottom: clamp(5px, 1.3svh, 12px); font-size: clamp(12.5px, 1.7svh, 14px); }
@@ -395,7 +402,6 @@
   /* intro: full-width photo, then text with room to breathe */
   .first-screen .intro{ gap: 28px; }
   .first-screen .intro-photo{ width: 100%; aspect-ratio: 6 / 5; border-radius: 20px; }
-  .first-screen .intro-copy .hero__badge{ margin-bottom: 20px; padding: 9px 15px; font-size: 13px; }
   .first-screen .intro .intro-name{ font-size: clamp(38px, 11.4vw, 56px); }
   .first-screen .intro .intro-line{ margin-top: 14px; font-size: 21px; }
   .first-screen .intro .intro-bio{ margin-top: 18px; font-size: 16.5px; line-height: 1.65; }

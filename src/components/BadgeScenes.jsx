@@ -41,17 +41,17 @@ function Hiking() {
           <stop offset=".62" stopColor="#FFE0B0" />
         </linearGradient>
       </defs>
-      <rect width="168" height="176" fill="url(#bsSky)" />
+      <rect width="168" height="140" fill="url(#bsSky)" />
       <circle cx="122" cy="44" r="17" fill="#FFF6DF" />
       <g className="bs-cloud" fill="#fff" opacity=".75">
         <rect x="18" y="30" width="38" height="8" rx="4" />
         <rect x="28" y="24" width="20" height="10" rx="5" />
       </g>
-      <path d="M-6 118 34 62 62 96 100 46 176 122V176H-6Z" fill="#8FB0F2" />
+      <path d="M-6 118 34 62 62 96 100 46 176 122V150H-6Z" fill="#8DBFA6" />
       <path d="M100 46 88 62l8 6 6-5 7 7 7-6Z" fill="#fff" opacity=".9" />
       <path d="M34 62 25 75l7 4 5-4 6 4 1-4Z" fill="#fff" opacity=".9" />
-      <path d="M-6 132 48 90 92 126 134 94 176 128V176H-6Z" fill="#3F6FDC" />
-      <path d="M-6 136Q60 118 176 128V176H-6Z" fill="#14285F" />
+      <path d="M-6 132 48 90 92 126 134 94 176 128V150H-6Z" fill="#3B7F60" />
+      <path d="M-6 136Q60 118 176 128V180H-6Z" fill="#142923" />
 
       {/* hiker, walking right */}
       <g className="bs-hiker" strokeLinecap="round" strokeLinejoin="round" fill="none">
@@ -100,13 +100,13 @@ function Lifting({ playing }) {
     <svg viewBox="0 0 168 176" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
       <defs>
         <linearGradient id="bsGym" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#5C8DFF" />
-          <stop offset="1" stopColor="#2454D6" />
+          <stop offset="0" stopColor="#4E9C78" />
+          <stop offset="1" stopColor="#226447" />
         </linearGradient>
       </defs>
-      <rect width="168" height="176" fill="url(#bsGym)" />
+      <rect width="168" height="140" fill="url(#bsGym)" />
       <circle cx="84" cy="74" r="54" fill="#fff" opacity=".12" />
-      <rect y="126" width="168" height="50" fill="#14285F" />
+      <rect y="126" width="168" height="54" fill="#142923" />
 
       <g strokeLinecap="round" strokeLinejoin="round" fill="none">
         <path d="M78 104 71 116 71 127 65 127M90 104 97 116 97 127 103 127" stroke="#0A1433" strokeWidth="7.5" />
@@ -142,13 +142,15 @@ export default function BadgeScene({ index, playing }) {
         <span>Off the clock,</span>
         <strong>{label}</strong>
       </div>
+      <div className="bs-foot">TD Securities · 2027</div>
       <style>{`
-        .bs, .bs svg{ position: absolute; inset: 0; width: 100%; height: 100%; }
-        .bs{ border-radius: inherit; overflow: hidden; }
-        .bs svg{ display: block; }
-        .bs-caption{ position: absolute; left: 8px; right: 8px; bottom: 10px; display: flex; align-items: baseline; justify-content: center; gap: 4px; white-space: nowrap; color: #fff; }
-        .bs-caption span{ font-size: 12px; color: #C6D3F5; }
-        .bs-caption strong{ font-size: 13.5px; font-weight: 800; letter-spacing: -.01em; }
+        /* the scene fills the top; its ground runs into the card colour behind the text */
+        .bs{ position: absolute; inset: 0; border-radius: inherit; overflow: hidden; }
+        .bs svg{ position: absolute; top: 0; left: 0; display: block; width: 100%; height: auto; aspect-ratio: 168 / 176; }
+        .bs-caption{ position: absolute; left: 4px; right: 4px; bottom: 40px; display: flex; flex-direction: column; align-items: center; gap: 1px; line-height: 1.2; white-space: nowrap; color: #fff; }
+        .bs-caption span{ font-size: 10px; color: rgba(244,244,244,.78); }
+        .bs-caption strong{ font-size: 14px; font-weight: 800; letter-spacing: -.01em; }
+        .bs-foot{ position: absolute; left: 14px; right: 14px; bottom: 12px; padding-top: 8px; border-top: 1px solid #35584A; text-align: center; white-space: nowrap; font-size: 8.5px; font-weight: 600; letter-spacing: .03em; color: #79C9A2; }
 
         .bs svg *{ animation-play-state: paused !important; }
         .bs.is-playing svg *{ animation-play-state: running !important; }
