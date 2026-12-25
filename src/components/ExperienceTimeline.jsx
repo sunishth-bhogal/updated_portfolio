@@ -95,7 +95,7 @@ const EXPERIENCES = [
 const GROUPS = ["Now", "Previously"];
 
 // On hover or focus, a linked company's logo swaps to an arrow (see .xp4-logo).
-function Logo({ src }) {
+export function Logo({ src }) {
   if (!src) return null;
   return (
     <span className="xp4-logo" aria-hidden="true">

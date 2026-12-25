@@ -3,7 +3,9 @@
 import React from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import LanyardBadge from "./LanyardBadge";
+import { Logo } from "./ExperienceTimeline";
 import portrait from "./assets/Cross_arms.png";
+import studySpotsLogo from "./assets/uwstudyspots-logo.png";
 
 const SOCIALS = [
   {
@@ -61,12 +63,12 @@ export default function Intro({ onSeeProjects }) {
         </motion.p>
 
         <motion.p className="intro-bio" {...rise(0.2)}>
-          I like clean interfaces, hard problems, and the moment a pile of scattered ideas turns
-          into something people actually use. One of those is{" "}
+          Creator of{" "}
           <a href="https://uwstudyspots.vercel.app/" target="_blank" rel="noopener noreferrer">
+            <Logo src={studySpotsLogo} />
             UW Study Spots
           </a>
-          , now used by 200+ students a month at Waterloo.
+          , used by 200+ students a month
         </motion.p>
 
         <motion.div className="intro-actions" {...rise(0.28)}>
@@ -115,8 +117,10 @@ export default function Intro({ onSeeProjects }) {
         .intro .intro-line{ margin: 14px 0 0; font-size: clamp(21px, 2vw, 28px); font-weight: 700; line-height: 1.25; letter-spacing: -.015em; color: var(--text-1); }
         .intro-line span{ color: var(--accent); white-space: nowrap; }
         .intro .intro-bio{ margin: 14px 0 0; max-width: 58ch; font-size: 16.5px; line-height: 1.6; color: var(--text-2); }
-        .intro-bio a{ color: var(--accent); font-weight: 600; }
-        .intro-bio a:hover{ text-decoration: underline; text-underline-offset: 3px; }
+        .intro-bio a{ color: var(--accent); font-weight: 600; white-space: nowrap; text-decoration: none; transition: color .2s ease; }
+        .intro-bio a:hover, .intro-bio a:focus-visible{ color: var(--text-1); text-decoration: none; }
+        .intro-bio .xp4-logo{ width: 22px; height: 22px; margin: 0 5px 0 1px; vertical-align: -5px; }
+        .intro-bio .xp4-logo img{ border-radius: 0; background: none; }
         .intro-actions{ display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; margin-top: 24px; }
         .intro-actions .hero__projects-cta{ margin: 0; }
         .intro-socials{ display: flex; gap: 10px; }

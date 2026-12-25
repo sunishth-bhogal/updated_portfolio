@@ -72,7 +72,8 @@ export default function App() {
         <Route path="*" element={<NotFound />} />
       </Routes>
 
-      <Analytics mode="production" />
+      {/* the script only exists on Vercel, so skip it on localhost */}
+      {process.env.NODE_ENV === "production" && <Analytics mode="production" />}
     </NavInteractionProvider>
   );
 }
