@@ -11,6 +11,7 @@
 import React from "react";
 import { motion, useMotionValue, animate, useReducedMotion } from "framer-motion";
 import BadgeScene, { SCENES } from "./BadgeScenes";
+import SignatureLogo from "./SignatureLogo";
 import { useNavInteraction } from "../context/NavInteractionContext";
 
 const IDLE_KEYFRAMES = [0, 4, -4, 3, -3, 0];
@@ -145,7 +146,7 @@ export default function LanyardBadge() {
             transition={reduceMotion ? { duration: 0 } : { type: "spring", stiffness: 120, damping: 15 }}
           >
             <div className="lanyard__face">
-              <div className="lanyard__monogram">SB</div>
+              <SignatureLogo className="lanyard__sig" />
               <div className="lanyard__name">Sunishth Bhogal</div>
               <div className="lanyard__title">SOFTWARE ENGINEER</div>
               <div className="lanyard__hint">flip me ↻</div>
@@ -173,10 +174,10 @@ export default function LanyardBadge() {
           box-shadow: 0 18px 34px rgba(15,20,32,.32);
           backface-visibility: hidden; -webkit-backface-visibility: hidden;
         }
-        .lanyard__face .lanyard__monogram{ margin: 0 0 8px; font-size: 32px; line-height: 1; }
+        .lanyard__face .lanyard__sig{ width: auto; height: 66px; margin: -2px 0 9px; }
         .lanyard__face .lanyard__name{ font-size: 14.5px; }
         .lanyard__face .lanyard__title{ font-size: 9.5px; color: #A9B4CC; }
-        .lanyard__hint{ margin-top: 14px; font-size: 11.5px; font-weight: 600; color: #8FB4FF; }
+        .lanyard__hint{ margin-top: 11px; font-size: 11.5px; font-weight: 600; color: #8FB4FF; }
         .lanyard__face--back{ transform: rotateY(180deg); background: #14285F; }
       `}</style>
     </div>
